@@ -1,7 +1,7 @@
 // status: "tested", "trying", "safe" albo "wanna"
 // ilosc (opcjonalnie): "mało", "średnio", "dużo"
 const perfumy = [
-  { nazwa: "My Way Eau de Parfum", status: "tested", zdjecie: "zdjecia/myway.jpeg",
+  { nazwa: "My Way Eau de Parfum", status: "tested", zdjecie: "zdjecia/myway.jpg",
     ocena: 2, ponownie: "nie", okazja: "dowolna", sezon: "wszystkie",
     glowa: "bergamotka, kwiat pomarańczy",
     serce: "tuberoza, jaśmin",
