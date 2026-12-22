@@ -1,22 +1,44 @@
-<!doctype html>
-<html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Moje perfumy</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1>Moje perfumy</h1>
-  <nav>
-    <button data-status="wszystkie" aria-pressed="true">Wszystkie</button>
-    <button data-status="mam" aria-pressed="false">Mam</button>
-    <button data-status="miałam" aria-pressed="false">Miałam</button>
-    <button data-status="chcę" aria-pressed="false">Chcę mieć</button>
-  </nav>
-  <main id="polka"></main>
-  <script src="perfumy.js"></script>
-</body>
-</html>
+const perfumy = [
+  { nazwa: "Przykład 1", status: "mam", ilosc: "mało", zdjecie: "" },
+  { nazwa: "Przykład 2", status: "mam", ilosc: "średnio", zdjecie: "" },
+  { nazwa: "Przykład 3", status: "mam", ilosc: "dużo", zdjecie: "" },
+  { nazwa: "Przykład 4", status: "miałam", zdjecie: "" },
+  { nazwa: "Przykład 5", status: "chcę", zdjecie: "" },
+];
+
+const polka = document.getElementById("polka");
+const ilosci = { "mało": "malo", "średnio": "srednio", "dużo": "duzo" };
+
+function pokaz(status) {
+  polka.replaceChildren();
+
+  for (const p of perfumy) {
+    if (status !== "wszystkie" && p.status !== status) continue;
+
+    const karta = document.createElement("article");
+    if (p.status === "mam") karta.className = ilosci[p.ilosc] || "";
+    else karta.className = p.status === "chcę" ? "chce" : "mialam";
+
+    const obraz = document.createElement(p.zdjecie ? "img" : "div");
+    if (p.zdjecie) {
+      obraz.src = p.zdjecie;
+      obraz.alt = p.nazwa;
+    } else {
+      obraz.className = "brak";
+    }
+
+    const nazwa = document.createElement("h2");
+    nazwa.textContent = p.nazwa;
+
+    karta.appendChild(obraz);
+    karta.appendChild(nazwa);
+    polka.appendChild(karta);
+  }
+}
+
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  pokaz(b.dataset.status);
+}));
+
+pokaz("wszystkie");
