@@ -22,4 +22,11 @@ h2 { font-size:2.4rem; margin:0; }
   section, section:nth-of-type(even) { flex-direction:column; justify-content:center; gap:16px; }
   section img, section div { flex:none; width:100%; }
   section img { max-height:55vh; }
+}body { background:#2a2623; }
+nav { min-height:calc(100vh - 48px); align-content:center; grid-template-columns:repeat(2, 1fr); gap:32px; }
+nav a { min-height:0; height:42vh; font-size:2.8rem; }
+
+@media (max-width:600px) {
+  nav { grid-template-columns:1fr; gap:16px; }
+  nav a { height:21vh; font-size:2rem; }
 }
