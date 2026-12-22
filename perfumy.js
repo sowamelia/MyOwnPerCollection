@@ -1,9 +1,9 @@
 // status: "tested", "trying", "safe" albo "wanna"
 // ilosc (opcjonalnie): "mało", "średnio", "dużo"
 const perfumy = [
-  { nazwa: "Przykład 1", status: "trying", ilosc: "mało", opis: "Twój opis", zdjecie: "zdjecia/1.jpg" },
-  { nazwa: "Przykład 2", status: "trying", ilosc: "dużo", opis: "Twój opis", zdjecie: "zdjecia/2.jpg" },
-  { nazwa: "Przykład 3", status: "safe", opis: "Twój opis", zdjecie: "zdjecia/3.jpg" },
+  { nazwa: "Przykład 1", status: "trying", ilosc: "mało", opis: "Twój opis", zdjecie: "zdjecia/1.jpeg" },
+  { nazwa: "Przykład 2", status: "trying", ilosc: "dużo", opis: "Twój opis", zdjecie: "zdjecia/2.jpeg" },
+  { nazwa: "Przykład 3", status: "safe", opis: "Twój opis", zdjecie: "zdjecia/3.jpeg" },
 ];
 
 const kategorie = {
@@ -22,7 +22,7 @@ function pokaz() {
   if (!kategorie[k]) {
     app.innerHTML = `<h1>My scent /h1><nav>` +
       Object.entries(kategorie).map(([id, nazwa]) =>
-        `<a href="#${id}" style="background-image:linear-gradient(#0006,#0006),url('zdjecia/${id}.jpg')">${nazwa}</a>`
+        `<a href="#${id}" style="background-image:linear-gradient(#0006,#0006),url('zdjecia/${id}.jpeg')">${nazwa}</a>`
       ).join("") + `</nav>`;
     return;
   }
