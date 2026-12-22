@@ -33,3 +33,20 @@ nav a { min-height:0; height:42vh; font-size:2.8rem; }
 @media (max-width:600px) {
   .wroc { top:28px; }
 }
+.glowa, .serce, .baza { color:#2a2623; padding:3px 8px; border-radius:4px; line-height:2; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.glowa { background:#cfe6f5; }
+.serce { background:#f5c9c9; }
+.baza { background:#efe2c9; }
+label { display:inline-block; margin:6px 10px; }
+select { font:inherit; padding:6px 10px; border-radius:6px; background:#efe2c9; color:#2a2623; }
+.gwiazdki { color:#e8c468; font-size:1.6rem; letter-spacing:4px; margin:8px 0; }
+section { opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease; }
+section.widoczny { opacity:1; transform:none; }
+
+nav a { transition:transform .3s ease; }
+nav a:hover { transform:scale(1.03); }
+
+.plakietka { display:inline-block; padding:5px 14px; border-radius:99px; color:#2a2623; font-weight:700; }
+.plakietka.tak { background:#c5e3c0; }
+.plakietka.nie { background:#f2bcbc; }
+.plakietka.może { background:#f6dfa8; }

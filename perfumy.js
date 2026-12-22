@@ -1,10 +1,85 @@
 // status: "tested", "trying", "safe" albo "wanna"
 // ilosc (opcjonalnie): "mało", "średnio", "dużo"
 const perfumy = [
-  { nazwa: "My Way Eau de Parfum", status: "tested", zdjecie: "zdjecia/myway.jpg",
-  opis: "Giorgio Armani.<br><br> Nuty głowy: Bergamotka, kwiat pomarańczy,<br><br>Nuty serca: tuberoza, jaśmin,<br><br>Nuty bazy: wanilia, cedr, białe piżmo.<br><br>Moja opinia: Nie czułam za bardzo zapachu, trzymały się krótko." },
-];
+  { nazwa: "My Way Eau de Parfum", status: "tested", zdjecie: "zdjecia/myway.jpeg",
+    ocena: 2, ponownie: "nie", okazja: "dowolna", sezon: "wszystkie",
+    glowa: "bergamotka, kwiat pomarańczy",
+    serce: "tuberoza, jaśmin",
+    baza: "wanilia, cedr, białe piżmo",
+    opis: "Moja opinia: ..." },
+  // wklej wewnątrz const perfumy = [ ... ]
+    { nazwa: "YSL Libre Eau de Parfum", status: "wanna", zdjecie: "zdjecia/libre.jpeg",
+    glowa: "mandarynka, neroli, lawenda",
+    serce: "jaśmin sambac, kwiat pomarańczy",
+    baza: "białe piżmo, wanilia" },
 
+  { nazwa: "YSL Black Opium Eau de Parfum", status: "wanna", zdjecie: "zdjecia/blackopium.jpeg",
+    glowa: "gruszka, mandarynka",
+    serce: "wanilia, kwiat pomarańczy, białe kwiaty",
+    baza: "czarna kawa, cedr, białe piżmo, paczula" },
+
+  { nazwa: "Kayali Vanilla 28", status: "wanna", zdjecie: "zdjecia/vanilla28.jpeg",
+    glowa: "orchidea waniliowa, jaśmin",
+    serce: "wanilia, tonka",
+    baza: "brązowy cukier, nuty ambrowo-drzewne, piżmo, paczula" },
+
+  { nazwa: "Gucci Bloom Eau de Parfum", status: "wanna", zdjecie: "zdjecia/bloom.jpeg",
+    serce: "tuberoza, pąki jaśminu, wiciokrzew indyjski" },
+
+  { nazwa: "Guerlain Mon Guerlain Eau de Parfum", status: "wanna", zdjecie: "zdjecia/monguerlain.jpeg",
+    glowa: "lawenda, bergamotka",
+    serce: "irys, jaśmin sambac",
+    baza: "wanilia tahitańska, drzewo sandałowe, kumaryna" }, 
+     // wklej wewnątrz const perfumy = [ ... ]
+  { nazwa: "Liis Flower Glyph", status: "trying", zdjecie: "zdjecia/liis.jpeg",
+    glowa: "jagoda, atrament",
+    serce: "wiciokrzew, śliwka mirabelka",
+    baza: "jaśmin sambac, pyłek kwiatowy" },
+
+    { nazwa: "Prada Paradoxe Eau de Parfum", status: "safe", zdjecie: "zdjecia/paradoxe.jpeg",
+    ocena: 4, ponownie: "tak", okazja: "na co dzień", sezon: "wszystkie",
+    glowa: "gruszka, mandarynka, bergamotka",
+    serce: "neroli, kwiat pomarańczy, jaśmin sambac",
+    baza: "ambra, benzoes, wanilia, białe piżmo" },
+
+  { nazwa: "Billie Eilish Eilish No. 1", status: "safe", zdjecie: "zdjecia/eilish.jpeg",
+    ocena: 4, ponownie: "tak", okazja: "na co dzień", sezon: "wszystkie",
+    glowa: "cukrowe płatki, mandarynka, czerwone owoce",
+    serce: "wanilia, przyprawy, kakao",
+    baza: "piżmo, bób tonka, nuty drzewne" },
+
+  { nazwa: "Carolina Herrera Good Girl", status: "safe", zdjecie: "zdjecia/goodgirl.jpeg",
+    ocena: 5, ponownie: "tak", okazja: "wieczorowe", sezon: "wszystkie",
+    glowa: "migdał",
+    serce: "tuberoza, jaśmin sambac",
+    baza: "bób tonka, kakao" },
+
+  { nazwa: "Dior Hypnotic Poison Eau de Toilette", status: "wanna", zdjecie: "zdjecia/poison.jpeg",
+    glowa: "gorzki migdał",
+    serce: "jaśmin sambac",
+    baza: "wanilia" },
+      { nazwa: "Lancôme La Vie Est Belle Eau de Parfum", status: "wanna", zdjecie: "zdjecia/lavie.jpeg",
+    glowa: "gruszka, czarna porzeczka",
+    serce: "irys, jaśmin sambac, kwiat pomarańczy",
+    baza: "paczula, tonka, wanilia, pralina" },
+
+  { nazwa: "Valentino Donna Born in Roma Eau de Parfum", status: "wanna", zdjecie: "zdjecia/borninroma.jpeg",
+    glowa: "jaśmin sambac",
+    serce: "kaszmeran",
+    baza: "wanilia bourbon" },
+
+  { nazwa: "Giorgio Armani Sì Eau de Parfum", status: "wanna", zdjecie: "zdjecia/si.jpeg",
+    glowa: "likier z czarnej porzeczki",
+    serce: "róża majowa, frezja",
+    baza: "paczula, mech dębowy" },
+
+  { nazwa: "Maison Margiela By the Fireplace Eau de Toilette", status: "wanna", zdjecie: "zdjecia/fireplace.jpeg",
+    glowa: "różowy pieprz, kwiat pomarańczy, olejek goździkowy",
+    serce: "kasztan, drewno gwajakowe, olej kadowy",
+    baza: "wanilia, balsam peruwiański, kaszmeran" },
+  
+
+  ]; 
 const kategorie = {
   tested: "previously tested",
   trying: "currently trying",
@@ -14,29 +89,72 @@ const kategorie = {
 
 const app = document.getElementById("app");
 
+let sezon = "wszystkie";
+let okazja = "dowolna";
+
+function pasuje(wartosc, wybrane, ogolne) {
+  return wybrane === ogolne || !wartosc || wartosc.includes(ogolne) || wartosc.includes(wybrane);
+}
+
+function opcje(lista, wybrane) {
+  return lista.map(o => `<option ${o === wybrane ? "selected" : ""}>${o}</option>`).join("");
+}
+
+function karta(p) {
+  const nuty = [["głowy", "glowa", p.glowa], ["serca", "serce", p.serce], ["bazy", "baza", p.baza]]
+    .filter(n => n[2])
+    .map(n => `<p>Nuty ${n[0]}: <span class="${n[1]}">${n[2]}</span></p>`).join("");
+
+  return `<section>
+    <img src="${p.zdjecie}" alt="${p.nazwa}">
+    <div>
+      <h2>${p.nazwa}</h2>
+      ${p.ocena ? `<p class="gwiazdki">${"★".repeat(p.ocena)}${"☆".repeat(5 - p.ocena)}</p>` : ""}
+            ${p.ponownie ? `<p><span class="plakietka ${p.ponownie}">Kupiłabym ponownie: ${p.ponownie}</span></p>` : ""}
+      ${nuty}
+      <p>${p.opis || ""}</p>
+      ${p.ilosc ? `<p>Zostało: ${p.ilosc}</p>` : ""}
+    </div>
+  </section>`;
+}
+
+function lista(k) {
+  const wynik = perfumy.filter(p => p.status === k &&
+    pasuje(p.sezon, sezon, "wszystkie") && pasuje(p.okazja, okazja, "dowolna"));
+  document.getElementById("lista").innerHTML =
+    wynik.map(karta).join("") || "<p>Brak perfum dla tego wyboru.</p>";
+      const obserwator = new IntersectionObserver(wpisy => wpisy.forEach(w => {
+    if (w.isIntersecting) {
+      w.target.classList.add("widoczny");
+      obserwator.unobserve(w.target);
+    }
+  }), { threshold: 0.15 });
+
+  document.querySelectorAll("#lista section").forEach(s => obserwator.observe(s));
+}
+
 function pokaz() {
   const k = location.hash.slice(1);
   window.scrollTo(0, 0);
 
   if (!kategorie[k]) {
-    app.innerHTML = `<nav>`+
-      Object.entries(kategorie).map(([id, nazwa]) =>
-        `<a href="#${id}" style="background-image:linear-gradient(#0006,#0006),url('zdjecia/${id}.jpeg')">${nazwa}</a>`
-      ).join("") + `</nav>`;
+    app.innerHTML = `<nav>` + Object.entries(kategorie).map(([id, nazwa]) =>
+      `<a href="#${id}" style="background-image:linear-gradient(#0006,#0006),url('zdjecia/${id}.jpeg')">${nazwa}</a>`
+    ).join("") + `</nav>`;
     return;
   }
 
-  const lista = perfumy.filter(p => p.status === k);
-  app.innerHTML = `<a class="wroc" href="#">Wróć</a><h1>${kategorie[k]}</h1>` +
-    (lista.map(p => `
-      <section>
-        <img src="${p.zdjecie}" alt="${p.nazwa}">
-        <div>
-          <h2>${p.nazwa}</h2>
-          <p>${p.opis}</p>
-          ${p.ilosc ? `<p>Zostało: ${p.ilosc}</p>` : ""}
-        </div>
-      </section>`).join("") || "<p>Jeszcze nic tu nie ma.</p>");
+  sezon = "wszystkie";
+  okazja = "dowolna";
+  app.innerHTML = `<a class="wroc" href="#">Wróć</a><h1>${kategorie[k]}</h1>
+    <label>Sezon <select id="sezon">${opcje(["wszystkie", "wiosna", "lato", "jesień", "zima"], sezon)}</select></label>
+    <label>Okazja <select id="okazja">${opcje(["dowolna", "na co dzień", "wieczorowe"], okazja)}</select></label>
+    <div id="lista"></div>`;
+
+  document.getElementById("sezon").onchange = e => { sezon = e.target.value; lista(k); };
+  document.getElementById("okazja").onchange = e => { okazja = e.target.value; lista(k); };
+      if (k === "wanna") document.querySelectorAll("label").forEach(l => l.remove());
+  lista(k);
 }
 
 window.addEventListener("hashchange", pokaz);
