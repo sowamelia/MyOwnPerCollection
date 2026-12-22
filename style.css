@@ -1,16 +1,21 @@
-@import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap");
 
 * { box-sizing: border-box; }
-body { margin:0 auto; max-width:960px; padding:32px 16px; background:#e3f4e1; color:#1f3d2b; font-family:Quicksand, sans-serif; }
-h1 { font:400 3rem "Pacifico", cursive; color:#2f6b45; text-align:center; margin:0 0 28px; }
+body { margin:0 auto; max-width:960px; padding:48px 20px; background:#dce5da; color:#2c382f; font-family:Lato, sans-serif; }
+h1 { font:500 3.4rem "Cormorant Garamond", serif; text-align:center; margin:0 0 24px; }
 
-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:32px; }
-button { font:700 1rem Quicksand, sans-serif; padding:14px 24px; border:0; border-radius:14px; background:#fff; color:#2f6b45; cursor:pointer; box-shadow:0 4px 0 #a9d3ad; }
-button:hover { background:#f3fbf2; }
-button[aria-pressed="true"] { background:#2f6b45; color:#fff; box-shadow:0 4px 0 #1c432b; }
+nav { display:flex; flex-wrap:wrap; justify-content:center; gap:28px; margin-bottom:40px; }
+button { font:400 1rem Lato, sans-serif; padding:6px 0; border:0; border-bottom:2px solid transparent; background:none; color:inherit; cursor:pointer; }
+button:hover { border-bottom-color:#9aab99; }
+button[aria-pressed="true"] { border-bottom-color:#2c382f; font-weight:700; }
 
-main { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:24px; }
-article { background:#fff; padding:12px; border-radius:18px; text-align:center; }
-article img, .brak { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; background:#cfe8cc; }
-article h2 { font-size:1.2rem; margin:10px 0 2px; }
-article p { margin:2px 0; }
+main { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:28px; }
+article { padding:10px; border-radius:4px; background:#37584a; color:#fff; text-align:center; box-shadow:0 8px 20px rgba(44,56,47,.18); }
+article img, .brak { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; border:1px solid rgba(255,255,255,.6); background:#f3f1ec; }
+article h2 { font:600 1.35rem "Cormorant Garamond", serif; margin:12px 0 4px; }
+
+article.malo { background:#742a35; }    /* bordo */
+article.srednio { background:#98582f; } /* miedziany */
+article.duzo { background:#27503d; }    /* butelkowa zieleń */
+article.chce { background:#57385c; }    /* śliwka */
+article.mialam { background:#53565a; }  /* grafit */
