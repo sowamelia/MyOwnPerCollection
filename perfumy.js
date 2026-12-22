@@ -1,11 +1,8 @@
 // status: "tested", "trying", "safe" albo "wanna"
 // ilosc (opcjonalnie): "mało", "średnio", "dużo"
 const perfumy = [
-  { nazwa: "Przykład 1", status: "trying", ilosc: "mało", opis: "Twój opis", zdjecie: "zdjecia/1.jpeg" },
-  { nazwa: "Przykład 2", status: "trying", ilosc: "dużo", opis: "Twój opis", zdjecie: "zdjecia/2.jpeg" },
-  { nazwa: "Przykład 3", status: "safe", opis: "Twój opis", zdjecie: "zdjecia/3.jpeg" },
-{ nazwa: "My Way Eau de Parfum", status: "tested", zdjecie: "zdjecia/myway.jpg",
-  opis: "Giorgio Armani. Bergamotka, kwiat pomarańczy, tuberoza, jaśmin, wanilia, cedr, białe piżmo.<br><br>Moja opinia: Nie czułam za bardzo zapachu, trzymały się krótko." },
+  { nazwa: "My Way Eau de Parfum", status: "tested", zdjecie: "zdjecia/myway.jpg",
+  opis: "Giorgio Armani.<br><br> Nuty głowy: Bergamotka, kwiat pomarańczy,<br><br>Nuty serca: tuberoza, jaśmin,<br><br>Nuty bazy: wanilia, cedr, białe piżmo.<br><br>Moja opinia: Nie czułam za bardzo zapachu, trzymały się krótko." },
 ];
 
 const kategorie = {
