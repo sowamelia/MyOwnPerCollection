@@ -1,0 +1,37 @@
+// Tu dodajesz perfumy. status: "mam", "miałam" albo "chcę"
+// zdjecie: np. "zdjecia/1.jpg" (zostaw "" jeśli nie masz)
+const perfumy = [
+  { nazwa: "Przykład 1", marka: "Marka", nuty: "wanilia, jaśmin", status: "mam", zdjecie: "" },
+  { nazwa: "Przykład 2", marka: "Marka", nuty: "bergamotka", status: "miałam", zdjecie: "" },
+  { nazwa: "Przykład 3", marka: "Marka", nuty: "róża, piżmo", status: "chcę", zdjecie: "" },
+];
+
+const polka = document.getElementById("polka");
+
+function element(tag, tekst) {
+  const e = document.createElement(tag);
+  e.textContent = tekst;
+  return e;
+}
+
+function pokaz(status) {
+  polka.replaceChildren();
+  const lista = perfumy.filter(p => status === "wszystkie" || p.status === status);
+  if (!lista.length) polka.append(element("p", "Nie ma tu jeszcze żadnych perfum."));
+
+  for (const p of lista) {
+    const karta = document.createElement("article");
+    const obraz = document.createElement(p.zdjecie ? "img" : "div");
+    if (p.zdjecie) { obraz.src = p.zdjecie; obraz.alt = p.nazwa; }
+    else obraz.className = "brak";
+    karta.append(obraz, element("h2", p.nazwa), element("p", p.marka), element("p", p.nuty));
+    polka.append(karta);
+  }
+}
+
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  pokaz(b.dataset.status);
+}));
+
+pokaz("wszystkie");
