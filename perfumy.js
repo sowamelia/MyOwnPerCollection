@@ -20,7 +20,7 @@ function pokaz() {
   window.scrollTo(0, 0);
 
   if (!kategorie[k]) {
-    app.innerHTML = `<h1>My scent/h1><nav>` +
+    app.innerHTML = `<nav>`+
       Object.entries(kategorie).map(([id, nazwa]) =>
         `<a href="#${id}" style="background-image:linear-gradient(#0006,#0006),url('zdjecia/${id}.jpeg')">${nazwa}</a>`
       ).join("") + `</nav>`;
