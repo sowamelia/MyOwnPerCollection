@@ -1,21 +1,25 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato&display=swap");
 
-* { box-sizing: border-box; }
-body { margin:0 auto; max-width:960px; padding:48px 20px; background:#dce5da; color:#2c382f; font-family:Lato, sans-serif; }
-h1 { font:500 3.4rem "Cormorant Garamond", serif; text-align:center; margin:0 0 24px; }
+* { box-sizing:border-box; }
+body { margin:0; background:#1d3527; color:#eef2ea; font-family:Lato, sans-serif; text-align:center; }
+main { max-width:1000px; margin:0 auto; padding:24px; }
+h1, h2, nav a { font-family:"Cormorant Garamond", serif; font-weight:600; }
+h1 { font-size:3rem; }
 
-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:28px; margin-bottom:40px; }
-button { font:400 1rem Lato, sans-serif; padding:6px 0; border:0; border-bottom:2px solid transparent; background:none; color:inherit; cursor:pointer; }
-button:hover { border-bottom-color:#9aab99; }
-button[aria-pressed="true"] { border-bottom-color:#2c382f; font-weight:700; }
+nav { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+nav a { min-height:280px; display:flex; align-items:center; justify-content:center; background:#3d5a47 center / cover; color:#fff; font-size:2.4rem; text-decoration:none; text-shadow:0 2px 10px #000; border:1px solid #ffffff66; }
 
-main { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:28px; }
-article { padding:10px; border-radius:4px; background:#37584a; color:#fff; text-align:center; box-shadow:0 8px 20px rgba(44,56,47,.18); }
-article img, .brak { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; border:1px solid rgba(255,255,255,.6); background:#f3f1ec; }
-article h2 { font:600 1.35rem "Cormorant Garamond", serif; margin:12px 0 4px; }
+.wroc { display:block; text-align:left; color:inherit; }
+section { min-height:100vh; display:flex; align-items:center; gap:48px; text-align:left; }
+section:nth-of-type(even) { flex-direction:row-reverse; }
+section img, section div { flex:1; min-width:0; }
+section img { max-height:75vh; object-fit:cover; }
+h2 { font-size:2.4rem; margin:0; }
 
-article.malo { background:#742a35; }    /* bordo */
-article.srednio { background:#98582f; } /* miedziany */
-article.duzo { background:#27503d; }    /* butelkowa zieleń */
-article.chce { background:#57385c; }    /* śliwka */
-article.mialam { background:#53565a; }  /* grafit */
+@media (max-width:600px) {
+  nav { grid-template-columns:1fr; }
+  nav a { min-height:160px; }
+  section, section:nth-of-type(even) { flex-direction:column; justify-content:center; gap:16px; }
+  section img, section div { flex:none; width:100%; }
+  section img { max-height:55vh; }
+}

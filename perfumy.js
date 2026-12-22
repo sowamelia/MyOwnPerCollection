@@ -1,44 +1,44 @@
+// status: "tested", "trying", "safe" albo "wanna"
+// ilosc (opcjonalnie): "mało", "średnio", "dużo"
 const perfumy = [
-  { nazwa: "Przykład 1", status: "mam", ilosc: "mało", zdjecie: "" },
-  { nazwa: "Przykład 2", status: "mam", ilosc: "średnio", zdjecie: "" },
-  { nazwa: "Przykład 3", status: "mam", ilosc: "dużo", zdjecie: "" },
-  { nazwa: "Przykład 4", status: "miałam", zdjecie: "" },
-  { nazwa: "Przykład 5", status: "chcę", zdjecie: "" },
+  { nazwa: "Przykład 1", status: "trying", ilosc: "mało", opis: "Twój opis", zdjecie: "zdjecia/1.jpg" },
+  { nazwa: "Przykład 2", status: "trying", ilosc: "dużo", opis: "Twój opis", zdjecie: "zdjecia/2.jpg" },
+  { nazwa: "Przykład 3", status: "safe", opis: "Twój opis", zdjecie: "zdjecia/3.jpg" },
 ];
 
-const polka = document.getElementById("polka");
-const ilosci = { "mało": "malo", "średnio": "srednio", "dużo": "duzo" };
+const kategorie = {
+  tested: "previously tested",
+  trying: "currently trying",
+  safe: "safe bet",
+  wanna: "wanna try",
+};
 
-function pokaz(status) {
-  polka.replaceChildren();
+const app = document.getElementById("app");
 
-  for (const p of perfumy) {
-    if (status !== "wszystkie" && p.status !== status) continue;
+function pokaz() {
+  const k = location.hash.slice(1);
+  window.scrollTo(0, 0);
 
-    const karta = document.createElement("article");
-    if (p.status === "mam") karta.className = ilosci[p.ilosc] || "";
-    else karta.className = p.status === "chcę" ? "chce" : "mialam";
-
-    const obraz = document.createElement(p.zdjecie ? "img" : "div");
-    if (p.zdjecie) {
-      obraz.src = p.zdjecie;
-      obraz.alt = p.nazwa;
-    } else {
-      obraz.className = "brak";
-    }
-
-    const nazwa = document.createElement("h2");
-    nazwa.textContent = p.nazwa;
-
-    karta.appendChild(obraz);
-    karta.appendChild(nazwa);
-    polka.appendChild(karta);
+  if (!kategorie[k]) {
+    app.innerHTML = `<h1>My scent, my pleasure</h1><nav>` +
+      Object.entries(kategorie).map(([id, nazwa]) =>
+        `<a href="#${id}" style="background-image:linear-gradient(#0006,#0006),url('zdjecia/${id}.jpg')">${nazwa}</a>`
+      ).join("") + `</nav>`;
+    return;
   }
+
+  const lista = perfumy.filter(p => p.status === k);
+  app.innerHTML = `<a class="wroc" href="#">Wróć</a><h1>${kategorie[k]}</h1>` +
+    (lista.map(p => `
+      <section>
+        <img src="${p.zdjecie}" alt="${p.nazwa}">
+        <div>
+          <h2>${p.nazwa}</h2>
+          <p>${p.opis}</p>
+          ${p.ilosc ? `<p>Zostało: ${p.ilosc}</p>` : ""}
+        </div>
+      </section>`).join("") || "<p>Jeszcze nic tu nie ma.</p>");
 }
 
-document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  pokaz(b.dataset.status);
-}));
-
-pokaz("wszystkie");
+window.addEventListener("hashchange", pokaz);
+pokaz();
