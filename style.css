@@ -30,3 +30,6 @@ nav a { min-height:0; height:42vh; font-size:2.8rem; }
   nav { grid-template-columns:1fr; gap:16px; }
   nav a { height:21vh; font-size:2rem; }
 }
+@media (max-width:600px) {
+  .wroc { top:28px; }
+}
