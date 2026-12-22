@@ -1,37 +1,16 @@
-// Tu dodajesz perfumy. status: "mam", "miałam" albo "chcę"
-// zdjecie: np. "zdjecia/1.jpg" (zostaw "" jeśli nie masz)
-const perfumy = [
-  { nazwa: "Przykład 1", marka: "Marka", nuty: "wanilia, jaśmin", status: "mam", zdjecie: "" },
-  { nazwa: "Przykład 2", marka: "Marka", nuty: "bergamotka", status: "miałam", zdjecie: "" },
-  { nazwa: "Przykład 3", marka: "Marka", nuty: "róża, piżmo", status: "chcę", zdjecie: "" },
-];
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap");
 
-const polka = document.getElementById("polka");
+* { box-sizing: border-box; }
+body { margin:0 auto; max-width:960px; padding:32px 16px; background:#e3f4e1; color:#1f3d2b; font-family:Quicksand, sans-serif; }
+h1 { font:400 3rem "Pacifico", cursive; color:#2f6b45; text-align:center; margin:0 0 28px; }
 
-function element(tag, tekst) {
-  const e = document.createElement(tag);
-  e.textContent = tekst;
-  return e;
-}
+nav { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:32px; }
+button { font:700 1rem Quicksand, sans-serif; padding:14px 24px; border:0; border-radius:14px; background:#fff; color:#2f6b45; cursor:pointer; box-shadow:0 4px 0 #a9d3ad; }
+button:hover { background:#f3fbf2; }
+button[aria-pressed="true"] { background:#2f6b45; color:#fff; box-shadow:0 4px 0 #1c432b; }
 
-function pokaz(status) {
-  polka.replaceChildren();
-  const lista = perfumy.filter(p => status === "wszystkie" || p.status === status);
-  if (!lista.length) polka.append(element("p", "Nie ma tu jeszcze żadnych perfum."));
-
-  for (const p of lista) {
-    const karta = document.createElement("article");
-    const obraz = document.createElement(p.zdjecie ? "img" : "div");
-    if (p.zdjecie) { obraz.src = p.zdjecie; obraz.alt = p.nazwa; }
-    else obraz.className = "brak";
-    karta.append(obraz, element("h2", p.nazwa), element("p", p.marka), element("p", p.nuty));
-    polka.append(karta);
-  }
-}
-
-document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  pokaz(b.dataset.status);
-}));
-
-pokaz("wszystkie");
+main { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:24px; }
+article { background:#fff; padding:12px; border-radius:18px; text-align:center; }
+article img, .brak { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; background:#cfe8cc; }
+article h2 { font-size:1.2rem; margin:10px 0 2px; }
+article p { margin:2px 0; }
