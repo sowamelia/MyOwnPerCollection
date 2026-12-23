@@ -50,3 +50,14 @@ nav a:hover { transform:scale(1.03); }
 .plakietka.tak { background:#c5e3c0; }
 .plakietka.nie { background:#f2bcbc; }
 .plakietka.może { background:#f6dfa8; }
+section.slider, section.slider:nth-of-type(even) { flex-direction:column; justify-content:center; gap:16px; }
+section.slider > div { flex:none; width:100%; }
+.tor { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.slajd { flex:0 0 100%; display:flex; align-items:center; gap:48px; scroll-snap-align:start; }
+section:nth-of-type(even) .slajd { flex-direction:row-reverse; }
+.nawigacja { display:flex; justify-content:center; align-items:center; gap:20px; }
+.nawigacja button { font-size:2rem; background:none; border:0; color:inherit; cursor:pointer; }
+
+@media (max-width:600px) {
+  .slajd, section:nth-of-type(even) .slajd { flex-direction:column; gap:16px; }
+}

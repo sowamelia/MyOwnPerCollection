@@ -36,11 +36,19 @@ const perfumy = [
     serce: "wiciokrzew, śliwka mirabelka",
     baza: "jaśmin sambac, pyłek kwiatowy" },
 
-    { nazwa: "Prada Paradoxe Eau de Parfum", status: "safe", zdjecie: "zdjecia/paradoxe.jpeg",
+      { nazwa: "Prada Paradoxe Eau de Parfum", status: "safe", zdjecie: "zdjecia/paradoxe.jpeg",
     ocena: 4, ponownie: "tak", okazja: "na co dzień", sezon: "wszystkie",
-    glowa: "gruszka, mandarynka, bergamotka",
-    serce: "neroli, kwiat pomarańczy, jaśmin sambac",
-    baza: "ambra, benzoes, wanilia, białe piżmo" },
+    glowa: "pąk neroli", serce: "ambra", baza: "białe piżmo",
+    wersje: [
+      { nazwa: "Paradoxe Intense", zdjecie: "zdjecia/paradoxe-intense.jpeg",
+        glowa: "jaśmin", serce: "ambra", baza: "mech" },
+      { nazwa: "Paradoxe Virtual Flower", zdjecie: "zdjecia/paradoxe-virtual.jpeg",
+        glowa: "bergamotka", serce: "neroli, jaśmin", baza: "piżmo, ambretta" },
+      { nazwa: "Paradoxe Radical Essence Parfum", zdjecie: "zdjecia/paradoxe-radical.jpeg",
+        glowa: "neroli, kwiat pomarańczy", serce: "solona pistacja", baza: "drzewo sandałowe" },
+      { nazwa: "Paradoxe Sweet Chemistry", zdjecie: "zdjecia/paradoxe-sweet.jpeg",
+        glowa: "syrop z czarnej porzeczki", serce: "kwiat pomarańczy", baza: "mleczko neroli" },
+      ] },
 
   { nazwa: "Billie Eilish Eilish No. 1", status: "safe", zdjecie: "zdjecia/eilish.jpeg",
     ocena: 4, ponownie: "tak", okazja: "na co dzień", sezon: "wszystkie",
@@ -100,22 +108,30 @@ function opcje(lista, wybrane) {
   return lista.map(o => `<option ${o === wybrane ? "selected" : ""}>${o}</option>`).join("");
 }
 
-function karta(p) {
+function wnetrze(p) {
   const nuty = [["głowy", "glowa", p.glowa], ["serca", "serce", p.serce], ["bazy", "baza", p.baza]]
     .filter(n => n[2])
     .map(n => `<p>Nuty ${n[0]}: <span class="${n[1]}">${n[2]}</span></p>`).join("");
 
-  return `<section>
-    <img src="${p.zdjecie}" alt="${p.nazwa}">
-    <div>
-      <h2>${p.nazwa}</h2>
-      ${p.ocena ? `<p class="gwiazdki">${"★".repeat(p.ocena)}${"☆".repeat(5 - p.ocena)}</p>` : ""}
-            ${p.ponownie ? `<p><span class="plakietka ${p.ponownie}">Kupiłabym ponownie: ${p.ponownie}</span></p>` : ""}
-      ${nuty}
-      <p>${p.opis || ""}</p>
-      ${p.ilosc ? `<p>Zostało: ${p.ilosc}</p>` : ""}
+  return 
+  ;
+}
+function karta(p) {
+  if (!p.wersje) return `<section>${wnetrze(p)}</section>`;
+  const all = [p, ...p.wersje];
+  return `<section class="slider">
+    <div class="tor">${all.map(v => `<div class="slajd">${wnetrze(v)}</div>`).join("")}</div>
+    <div class="nawigacja">
+      <button onclick="przewin(this,-1)">‹</button>
+      <span class="licznik">1 / ${all.length}</span>
+      <button onclick="przewin(this,1)">›</button>
     </div>
   </section>`;
+}
+
+function przewin(b, kierunek) {
+  const t = b.closest("section").querySelector(".tor");
+  t.scrollBy({ left: kierunek * t.clientWidth, behavior: "smooth" });
 }
 
 function lista(k) {
@@ -130,7 +146,13 @@ function lista(k) {
     }
   }), { threshold: 0.15 });
 
+
   document.querySelectorAll("#lista section").forEach(s => obserwator.observe(s));
+  document.querySelectorAll(".tor").forEach(t => t.onscroll = () => {
+    t.parentElement.querySelector(".licznik").textContent =
+      `${Math.round(t.scrollLeft / t.clientWidth) + 1} / ${t.children.length}`;
+  });
+
 }
 
 function pokaz() {
