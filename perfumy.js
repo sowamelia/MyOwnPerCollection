@@ -40,13 +40,13 @@ const perfumy = [
     ocena: 4, ponownie: "tak", okazja: "na co dzień", sezon: "wszystkie",
     glowa: "pąk neroli", serce: "ambra", baza: "białe piżmo",
     wersje: [
-      { nazwa: "Paradoxe Intense", zdjecie: "zdjecia/paradoxe-intense.jpeg",
+      { nazwa: "Paradoxe Intense", status: "wanna",zdjecie: "zdjecia/paradoxe-intense.jpeg",
         glowa: "jaśmin", serce: "ambra", baza: "mech" },
-      { nazwa: "Paradoxe Virtual Flower", zdjecie: "zdjecia/paradoxe-virtual.jpeg",
+      { nazwa: "Paradoxe Virtual Flower", status: "wanna", zdjecie: "zdjecia/paradoxe-virtual.jpeg",
         glowa: "bergamotka", serce: "neroli, jaśmin", baza: "piżmo, ambretta" },
-      { nazwa: "Paradoxe Radical Essence Parfum", zdjecie: "zdjecia/paradoxe-radical.jpeg",
+      { nazwa: "Paradoxe Radical Essence Parfum", status: "wanna", zdjecie: "zdjecia/paradoxe-radical.jpeg",
         glowa: "neroli, kwiat pomarańczy", serce: "solona pistacja", baza: "drzewo sandałowe" },
-      { nazwa: "Paradoxe Sweet Chemistry", zdjecie: "zdjecia/paradoxe-sweet.jpeg",
+      { nazwa: "Paradoxe Sweet Chemistry", status: "wanna", zdjecie: "zdjecia/paradoxe-sweet.jpeg",
         glowa: "syrop z czarnej porzeczki", serce: "kwiat pomarańczy", baza: "mleczko neroli" },
       ] },
 
@@ -124,9 +124,8 @@ function wnetrze(p) {
       ${p.ilosc ? `<p>Zostało: ${p.ilosc}</p>` : ""}
     </div>`;
 }
-function karta(p) {
-  if (!p.wersje) return `<section>${wnetrze(p)}</section>`;
-  const all = [p, ...p.wersje];
+function karta(all) {
+  if (all.length === 1) return `<section>${wnetrze(all[0])}</section>`;
   return `<section class="slider">
     <div class="tor">${all.map(v => `<div class="slajd">${wnetrze(v)}</div>`).join("")}</div>
     <div class="nawigacja">
@@ -137,31 +136,35 @@ function karta(p) {
   </section>`;
 }
 
-function przewin(b, kierunek) {
-  const t = b.closest("section").querySelector(".tor");
-  t.scrollBy({ left: kierunek * t.clientWidth, behavior: "smooth" });
-}
-
 function lista(k) {
-  const wynik = perfumy.filter(p => p.status === k &&
-    pasuje(p.sezon, sezon, "wszystkie") && pasuje(p.okazja, okazja, "dowolna"));
+  const grupy = perfumy.map(p =>
+    [p, ...(p.wersje || [])].filter(v => (v.status || p.status) === k &&
+      pasuje(v.sezon, sezon, "wszystkie") && pasuje(v.okazja, okazja, "dowolna"))
+  ).filter(g => g.length);
+
   document.getElementById("lista").innerHTML =
-    wynik.map(karta).join("") || "<p>Brak perfum dla tego wyboru.</p>";
-      const obserwator = new IntersectionObserver(wpisy => wpisy.forEach(w => {
+    grupy.map(karta).join("") || "<p>Brak perfum dla tego wyboru.</p>";
+
+  const obserwator = new IntersectionObserver(wpisy => wpisy.forEach(w => {
     if (w.isIntersecting) {
       w.target.classList.add("widoczny");
       obserwator.unobserve(w.target);
     }
   }), { threshold: 0.15 });
-
-
   document.querySelectorAll("#lista section").forEach(s => obserwator.observe(s));
+
   document.querySelectorAll(".tor").forEach(t => t.onscroll = () => {
     t.parentElement.querySelector(".licznik").textContent =
       `${Math.round(t.scrollLeft / t.clientWidth) + 1} / ${t.children.length}`;
   });
-
 }
+
+function przewin(b, kierunek) {
+  const t = b.closest("section").querySelector(".tor");
+  t.scrollBy({ left: kierunek * t.clientWidth, behavior: "smooth" });
+}
+
+
 
 function pokaz() {
   const k = location.hash.slice(1);
