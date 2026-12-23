@@ -158,6 +158,7 @@ const perfumy = [
     glowa: "różowy pieprz, kwiat pomarańczy, olejek goździkowy",
     serce: "kasztan, drewno gwajakowe, olej kadowy",
     baza: "wanilia, balsam peruwiański, kaszmeran" },
+    
     { ...w("Tom Ford Lost Cherry", "lostcherry", "czarna wiśnia, likier wiśniowy, gorzki migdał", "róża turecka, jaśmin sambac", "tonka, balsam peruwiański, drzewo sandałowe"),
     wersje: [
       w("Tom Ford Cherry Smoke", "cherrysmoke", "ciemna wiśnia, szafran", "osmantus", "cypriol, wędzone drewno"),
