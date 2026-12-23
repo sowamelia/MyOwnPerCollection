@@ -113,8 +113,16 @@ function wnetrze(p) {
     .filter(n => n[2])
     .map(n => `<p>Nuty ${n[0]}: <span class="${n[1]}">${n[2]}</span></p>`).join("");
 
-  return 
-  ;
+  return `
+    <img src="${p.zdjecie}" alt="${p.nazwa}">
+    <div>
+      <h2>${p.nazwa}</h2>
+      ${p.ocena ? `<p class="gwiazdki">${"★".repeat(p.ocena)}${"☆".repeat(5 - p.ocena)}</p>` : ""}
+      ${p.ponownie ? `<p><span class="plakietka ${p.ponownie}">Kupiłabym ponownie: ${p.ponownie}</span></p>` : ""}
+      ${nuty}
+      <p>${p.opis || ""}</p>
+      ${p.ilosc ? `<p>Zostało: ${p.ilosc}</p>` : ""}
+    </div>`;
 }
 function karta(p) {
   if (!p.wersje) return `<section>${wnetrze(p)}</section>`;
