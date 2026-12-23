@@ -61,3 +61,13 @@ section:nth-of-type(even) .slajd { flex-direction:row-reverse; }
 @media (max-width:600px) {
   .slajd, section:nth-of-type(even) .slajd { flex-direction:column; gap:16px; }
 }
+section img {
+  aspect-ratio:4/5;
+  max-height:none;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+@media (max-width:600px) {
+  section img { aspect-ratio:1/1; max-height:none; }
+}
