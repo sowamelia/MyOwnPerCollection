@@ -8,7 +8,7 @@ function pasuje(wartosc, wybrane, ogolne) {
   return wybrane === ogolne || !wartosc || wartosc.includes(ogolne) || wartosc.includes(wybrane);
 }
 function zapas(img) {
-  const koncowki = ["jpg", "webp", "png"];
+  const koncowki = ["jpg", "webp", "png","afiv"];
   const i = Number(img.dataset.proba || 0);
   if (i >= koncowki.length) return;
   img.dataset.proba = i + 1;
