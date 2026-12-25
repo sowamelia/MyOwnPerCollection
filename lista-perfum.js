@@ -231,9 +231,9 @@ const perfumy = [
 
   { ...w("Chanel Coco Mademoiselle Eau de Parfum", "coco", "pomarańcza", "róża, jaśmin", "paczula, wetiwer"),
     wersje: [
-      w("Coco Mademoiselle Eau de Toilette", "coco-edt", "pomarańcza", "jaśmin, róża", "paczula, wetiwer, wanilia, białe piżmo"),
+      w("Coco Mademoiselle Eau de Toilette", "coco", "pomarańcza", "jaśmin, róża", "paczula, wetiwer, wanilia, białe piżmo"),
       w("Coco Mademoiselle Intense", "coco-intense", "pomarańcza, bergamotka", "jaśmin, róża", "tonka, paczula"), // *
-      w("Coco Mademoiselle Parfum", "coco-parfum", "pomarańcza, mandarynka", "jaśmin, róża majowa, irys", ""), // *
+      w("Coco Mademoiselle Parfum", "coco", "pomarańcza, mandarynka", "jaśmin, róża majowa, irys", ""), // *
       w("Coco Mademoiselle L'Eau Privée", "coco-privee", "", "jaśmin, róża", "piżmo"),
       w("Coco Mademoiselle Crush Absolu", "coco-crush", "grejpfrut, liczi", "róża, jaśmin", "paczula, wanilia, wetiwer"),
     ] },

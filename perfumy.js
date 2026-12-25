@@ -7,7 +7,13 @@ let okazja = "dowolna";
 function pasuje(wartosc, wybrane, ogolne) {
   return wybrane === ogolne || !wartosc || wartosc.includes(ogolne) || wartosc.includes(wybrane);
 }
-
+function zapas(img) {
+  const koncowki = ["jpg", "webp", "png"];
+  const i = Number(img.dataset.proba || 0);
+  if (i >= koncowki.length) return;
+  img.dataset.proba = i + 1;
+  img.src = img.src.replace(/\.\w+$/, "." + koncowki[i]);
+}
 function opcje(lista, wybrane) {
   return lista.map(o => `<option ${o === wybrane ? "selected" : ""}>${o}</option>`).join("");
 }
@@ -18,8 +24,7 @@ function wnetrze(p) {
     .map(n => `<p>Nuty ${n[0]}: <span class="${n[1]}">${n[2]}</span></p>`).join("");
 
   return `
-    <img src="${p.zdjecie}" alt="${p.nazwa}">
-    <div>
+    <img src="${p.zdjecie}" alt="${p.nazwa}" onerror="zapas(this)">    <div>
       <h2>${p.nazwa}</h2>
       ${p.ocena ? `<p class="gwiazdki">${"★".repeat(p.ocena)}${"☆".repeat(5 - p.ocena)}</p>` : ""}
       ${p.ponownie ? `<p><span class="plakietka ${p.ponownie}">Kupiłabym ponownie: ${p.ponownie}</span></p>` : ""}
