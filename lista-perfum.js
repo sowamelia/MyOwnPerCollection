@@ -16,7 +16,7 @@ const perfumy = [
     glowa: "bergamotka, kwiat pomarańczy",
     serce: "tuberoza, jaśmin",
     baza: "wanilia, cedr, białe piżmo",
-    opis: "Moja opinia: ..." },
+    opis: "Moja opinia: " },
   // wklej wewnątrz const perfumy = [ ... ]
     { nazwa: "YSL Libre Eau de Parfum", status: "wanna", zdjecie: "zdjecia/libre.jpeg",
     glowa: "mandarynka, neroli, lawenda",
@@ -25,7 +25,7 @@ const perfumy = [
   wersje: [
   w("YSL Libre Intense", "libre-intense", "mandarynka, bergamotka, lawenda", "jaśmin, kwiat pomarańczy, orchidea", "tonka, wanilia, ambra, wetiwer"),
   w("YSL Libre Le Parfum", "libre-leparfum", "bergamotka, imbir, szafran", "kwiat pomarańczy, lawenda", "wanilia, miód, wetiwer"),
-  w("YSL Libre Eau de Toilette", "libre-edt", "jabłko, gruszka, mandarynka", "biała herbata, konwalia, lawenda", "białe piżmo"), // *
+  w("YSL Libre Eau de Toilette", "libre", "jabłko, gruszka, mandarynka", "biała herbata, konwalia, lawenda", "białe piżmo"), // *
   w("YSL Libre L'Absolu Platine", "libre-platine", "lawenda", "kwiat pomarańczy", "piżmo"),
   w("YSL Libre Flowers & Flames", "libre-flames", "lilia", "lawenda", "wanilia"),
 ] },
