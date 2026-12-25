@@ -195,6 +195,53 @@ const perfumy = [
 
   w("Phlur Missing Person", "missingperson", "piżmo, bergamotka, jaśmin", "cyklamen, neroli, kwiat pomarańczy", "drzewo sandałowe, jasne drewno, białe piżmo"),
 
+    { ...w("Lancôme Idôle Eau de Parfum", "idole", "gruszka, bergamotka, różowy pieprz", "róża, jaśmin", "białe piżmo, wanilia, paczula, cedr"),
+    wersje: [
+      w("Idôle Eau de Toilette", "idole-edt", "zielona herbata, bergamotka", "róża damasceńska", "wanilia, cedr, paczula, piżmo"),
+      w("Idôle Nectar", "idole-nectar", "róża", "popcorn, karmel", "wanilia bourbon"),
+      w("Idôle L'Intense", "idole-intense", "mandarynka", "róża, jaśmin", "drzewo sandałowe, wanilia"),
+      w("Idôle Power", "idole-power", "pomarosa", "róża damasceńska", "drzewo sandałowe"),
+      w("Idôle Now", "idole-now", "", "", "wanilia bourbon"),
+      w("Idôle Aura", "idole-aura", "", "", ""), // *
+    ] },
+
+  { ...w("Narciso Rodriguez For Her Eau de Parfum", "forher", "róża, brzoskwinia", "piżmo, ambra", "paczula, drzewo sandałowe"),
+    wersje: [
+      w("For Her Eau de Toilette", "forher-edt", "kwiat pomarańczy, osmantus, bergamotka", "piżmo, ambra", "wanilia, wetiwer, paczula"),
+      w("For Her Forever", "forher-forever", "pąki plumerii, gardenia", "jaśmin, tuberoza, osmantus", "piżmo, paczula"),
+      w("For Her Musc Noir", "forher-muscnoir", "śliwka", "heliotrop", "zamsz, piżmo"),
+      w("For Her Musc Noir Rose", "forher-noirrose", "różowy pieprz", "róża, tuberoza", "piżmo, wanilia"), // *
+      w("For Her Pure Musc", "forher-puremusc", "jaśmin", "piżmo", "kaszmeran"), // *
+      w("For Her Fleur Musc", "forher-fleurmusc", "róża, różowy pieprz", "piżmo", "paczula, ambra"), // *
+    ] },
+
+  { ...w("JPG La Belle Eau de Parfum", "labelle", "bergamotka", "zielona gruszka", "wanilia"),
+    wersje: [
+      w("La Belle Flower Edition", "labelle-flower", "morela", "osmantus", "wanilia"),
+      w("La Belle Le Parfum", "labelle-leparfum", "gruszka", "", "wanilia, tonka"), // *
+      w("La Belle Paradise Garden", "labelle-paradise", "", "", ""), // *
+    ] },
+
+  { ...w("D&G Devotion Eau de Parfum", "devotion", "kandyzowane cytrusy", "kwiat pomarańczy, rum", "wanilia"),
+    wersje: [
+      w("D&G Devotion Intense", "devotion-intense", "kandyzowana pomarańcza", "kwiat pomarańczy", "wanilia"), // *
+      w("D&G My Devotion Intense", "devotion-my", "kwiat gruszy", "piwonia", "wanilia"),
+      w("D&G Your Devotion Intense", "devotion-your", "", "", ""), // *
+    ] },
+
+  { ...w("Chanel Coco Mademoiselle Eau de Parfum", "coco", "pomarańcza", "róża, jaśmin", "paczula, wetiwer"),
+    wersje: [
+      w("Coco Mademoiselle Eau de Toilette", "coco-edt", "pomarańcza", "jaśmin, róża", "paczula, wetiwer, wanilia, białe piżmo"),
+      w("Coco Mademoiselle Intense", "coco-intense", "pomarańcza, bergamotka", "jaśmin, róża", "tonka, paczula"), // *
+      w("Coco Mademoiselle Parfum", "coco-parfum", "pomarańcza, mandarynka", "jaśmin, róża majowa, irys", ""), // *
+      w("Coco Mademoiselle L'Eau Privée", "coco-privee", "", "jaśmin, róża", "piżmo"),
+      w("Coco Mademoiselle Crush Absolu", "coco-crush", "grejpfrut, liczi", "róża, jaśmin", "paczula, wanilia, wetiwer"),
+    ] },
+      w("Balmain Vanille Sculptée", "vanillesculptee", "różowy pieprz", "absolut waniliowy", "ambrofix"),
+
+  w("Byredo Future Memories", "futurememories", "czarna porzeczka, aldehydy, galbanum", "masło irysowe, kwiat pomarańczy", "labdanum, wanilia, piżmo"),
+
+  w("Estée Lauder Glimmer", "glimmer", "mus malinowy, kwiat pomarańczy, mandarynka", "makaronik różany, róża, wanilia, kaszmeran", "paczula, ambra, drzewo sandałowe, cedr, tonka"),
   ]; 
 const kategorie = {
   tested: "previously tested",
